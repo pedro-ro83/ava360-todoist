@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do - Organizador de tareas</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="sidebar__header">
+      <h1>Tareas</h1>
+      <button id="theme-toggle" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <nav class="filters">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="today">Hoy</button>
+      <button class="filter-btn" data-filter="upcoming">Próximas</button>
+      <button class="filter-btn" data-filter="overdue">Vencidas</button>
+      <button class="filter-btn" data-filter="done">Hechas</button>
+    </nav>
+
+    <div class="projects">
+      <div class="projects__header">
+        <h2>Proyectos</h2>
+        <button id="add-project" class="icon-btn" title="Nuevo proyecto" aria-label="Nuevo proyecto">+</button>
+      </div>
+      <ul id="project-list" class="project-list"></ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main__header">
+      <div>
+        <h2 id="current-title">Todas las tareas</h2>
+        <p id="current-count" class="muted">0 tareas</p>
+      </div>
+    </header>
+
+    <form id="task-form" class="task-form">
+      <input
+        id="task-title"
+        type="text"
+        placeholder="Nueva tarea…  (Enter para añadir)"
+        autocomplete="off"
+        required
+      />
+      <select id="task-project" aria-label="Proyecto"></select>
+      <input id="task-deadline" type="date" aria-label="Fecha límite" />
+      <select id="task-priority" aria-label="Prioridad">
+        <option value="low">Baja</option>
+        <option value="medium" selected>Media</option>
+        <option value="high">Alta</option>
+      </select>
+      <button type="submit" class="primary-btn">Añadir</button>
+    </form>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <p id="empty-state" class="empty-state hidden">
+      No hay tareas aquí. ¡Crea una arriba! ✨
+    </p>
+  </main>
+
+  <dialog id="project-dialog" class="dialog">
+    <form method="dialog" id="project-form">
+      <h3 id="project-dialog-title">Nuevo proyecto</h3>
+      <label>
+        Nombre
+        <input id="project-name" type="text" required maxlength="40" />
+      </label>
+      <label>
+        Color
+        <input id="project-color" type="color" value="#4f8cff" />
+      </label>
+      <div class="dialog__actions">
+        <button type="button" id="project-cancel" class="secondary-btn">Cancelar</button>
+        <button type="submit" class="primary-btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
